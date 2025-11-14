@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pesquisa: iOS vs Android + Tecnologias</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+      --card: #ffffff;
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --text: #1f1f1f;
+      --subtext: #6b6b6b;
+      --border: #ececec;
+    }
+
+    * { font-family: "Inter", sans-serif; box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 40px;
+      background: var(--bg-gradient);
+      background-size: 200% 200%;
+      animation: gradientMove 8s ease infinite;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      animation: fadeIn 0.7s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      text-align: center;
+      color: white;
+      margin-bottom: 6px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+    p {
+      text-align: center;
+      color: #f0f0f0;
+      margin-bottom: 35px;
+    }
+
+    form, .stats {
+      background: var(--card);
+      padding: 32px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+      margin-bottom: 32px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .row { margin-bottom: 22px; display: flex; flex-wrap: wrap; gap: 16px; }
+
+    label.option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fafafa;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid #e2e2e2;
+      cursor: pointer;
+      flex: 1;
+      transition: 0.25s;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    label.option i {
+      font-size: 22px;
+      color: var(--primary);
+    }
+
+    label.option:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      color: white;
+    }
+
+    label.option:hover i {
+      color: white;
+    }
+
+    input[type="text"] {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      width: 260px;
+      background: #f5f5f5;
+    }
+
+    button {
+      padding: 14px 22px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s;
+      font-size: 16px;
+    }
+
+    button[type="submit"] {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 6px 18px rgba(124,58,237,0.4);
+    }
+    button[type="submit"]:hover {
+      background: #5b21b6;
+      transform: translateY(-3px);
+    }
+
+    .stats h3 { margin-top: 0; font-size: 24px; font-weight: 700; }
+
+    .stat-row { margin-bottom: 22px; font-size: 16px; font-weight: 500; }
+
+    .bar-container {
+      background: #e5e7eb;
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .bar {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      width: 0%;
+      transition: width .7s ease;
+    }
+
+    ul { padding-left: 20px; line-height: 1.9; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>📱 Pesquisa — iOS, Android e Tecnologias</h1>
+  <p>Responda apenas uma vez por dispositivo.</p>
+
+  <form id="survey">
+    <div class="row"><strong style="font-size:18px">1) Sistema operacional do celular:</strong></div>
+
+    <div class="row">
+      <label class="option"><i class='bx bxl-apple'></i> <input type="radio" name="os" value="iOS" required> iOS</label>
+      <label class="option"><i class='bx bxl-android'></i> <input type="radio" name="os" value="Android"> Android</label>
+    </div>
+
+    <div class="row">
+      <label>Turma (opcional): <input type="text" name="class" placeholder="Ex: 2º A"></label>
+    </div>
+
+    <div class="row">
+      <button type="submit">Enviar resposta</button>
+    </div>
+  </form>
+
+  <section class="stats">
+    <h3>Resultados</h3>
+
+    <div class="stat-row"><strong>Total de respostas:</strong> <span id="total">0</span></div>
+
+    <div class="stat-row">
+      <strong>iOS:</strong> <span id="iosCount">0</span> — <span id="iosPct">0%</span>
+      <div class="bar-container"><div id="iosBar" class="bar"></div></div>
+    </div>
+
+    <div class="stat-row">
+      <strong>Android:</strong> <span id="androidCount">0</span> — <span id="androidPct">0%</span>
+      <div class="bar-container"><div id="androidBar" class="bar"></div></div>
+    </div>
+
+    <div class="stat-row">
+      <strong>Uso de tecnologias:</strong>
+      <ul>
+        <li>HTML: <span id="htmlCount">0</span></li>
+        <li>CSS: <span id="cssCount">0</span></li>
+        <li>JavaScript: <span id="jsCount">0</span></li>
+      </ul>
+    </div>
+
+    <small style="color:#777">Voto único por dispositivo.</small>
+  </section>
+</div>
+
+<script>
+  const STORAGE_KEY = 'school_survey_responses_v1';
+  const VOTED_KEY = 'school_survey_voted';
+
+  const loadResponses = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  const saveResponses = arr => localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+  const disableForm = () => document.querySelectorAll("#survey input, #survey button").forEach(el => el.disabled = true);
+
+  function updateStats() {
+    const responses = loadResponses();
+
+    const total = responses.length;
+    document.getElementById("total").textContent =
